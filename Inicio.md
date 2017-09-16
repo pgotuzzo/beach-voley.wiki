@@ -8,8 +8,8 @@
    - **Mail**: 
 
 - **Sebastian Rocha**
-   - **Padron**: 
-   - **Mail**: 
+   - **Padron**: 93247
+   - **Mail**: sebastia.rocha@gmail.com
 
 - **Pablo Martin Gotuzzo**
    - **Padron**: 89881
