@@ -98,17 +98,17 @@ ordenada por puntaje.
 Proceso encargado de hacer subir/bajar la marea de manera aleatoria.
 Nivel de marea dentro del rango **[0 - C-1]**
 
-### Estados & Acciones
- - Sube el nivel
- - Baja el nivel
+### Acciones
+ - **Notificar subida**: notifica la subida de la marea a cada ***Cancha*** afectada 
+ - **Notificar bajada**: notifica la bajada de la marea a cada ***Cancha*** afectada
+
+### Excepciones
+ - **Cambio en la marea ignorado**: intento de notificar cambios en la marea ignorado/fallido
 
 ### Eventos
- - Sube el nivel -> 
-   + **Si esta en el nivel maximo** -> No hace nada
-   + **Si NO no esta en el nivel maximo** -> Sube su nivel actual y **notifica** (a quien notifica?)
- - Baja el nivel -> 
-   + **Si esta en el nivel minimo** -> No hace nada
-   + **Si NO no esta en el nivel minimo** -> Baja su nivel actual y **notifica** (a quien notifica?)
+ - **Cambio en la marea** ->
+   + Si **NO** esta en el nivel MÁXIMO (C - 1) y sube la marea -> Notifica subida y espera evento **Cambio en la marea**
+   + Si **NO** esta en el nivel MÍNIMO (0) y baja la marea -> Notifica bajada y espera evento **Cambio en la marea**
 
 ## Torneo
 Sera el **proceso principal** ya que coordinara toda la informacion que se genere por parte de los demas procesos.
