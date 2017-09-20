@@ -111,17 +111,20 @@ Nivel de marea dentro del rango **[0 - C-1]**
    + Si **NO** esta en el nivel MÍNIMO (0) y baja la marea -> Notifica bajada y espera evento **Cambio en la marea**
 
 ## Torneo
-Sera el **proceso principal** ya que coordinara toda la informacion que se genere por parte de los demas procesos.
+Sera el **proceso principal** ya que coordinara toda la información que se genere por parte de los demas procesos.
 Ademas sera el encargado de lanzar cada uno de los sub-procesos antes mencionados.
 
-### Estados & Acciones
- - Preparacion: **TBD**
- - Inicio del torneo: **TBD**
+### Estados
+ - Preparación
+ - En curso
+
+### Acciones
+ - Iniciar torneo: Notifica a cada ***Participante*** ya inscripto sobre el inicio del torneo
 
 ### Eventos
- - Inscripcion de un participante -> 
-   + **Si esta en estado preparacion y los participantes inscriptos NO alcanzan a (CANTIDAD MINIMA - 1)** -> No hace nada
-   + **Si esta en estado preparacion y los participantes inscriptos alcanzan a (CANTIDAD MINIMA - 1)** -> Inicio del torneo
+ - **Inscripción de un participante** -> 
+   + Si los participantes inscriptos NO alcanzan a (CANTIDAD MÍNIMA - 1) -> Espera evento **Inscripción de un participante**
+   + Si los participantes inscriptos alcanzan a (CANTIDAD MÍNIMA - 1) -> Iniciar torneo y espera evento **Inscripción de un participante**
 
 ## Patova
 A cargo del ingreso/salida del predio. Gestiona una lista de espera. Capacidad maxima M.
