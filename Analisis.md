@@ -55,13 +55,15 @@ Permitiendo a la vez accionar ante potenciales subidas de la marea
    + Vacia
 
 ### Acciones
- - **Cancela partido en curso**: 
+ - **Cancela partido**: 
    + notifica a ***Cupido*** que las dos parejas están disponibles para ser re-asignados
    + notifica a cada ***Participante*** de cada pareja que el partido se cancelo
- - **Comunican resultados**: 
+ - **Comunica resultados**: 
    + notifica a ***Organizador*** sobre el detalle del partido 
    + notifica a ***Tabla de posiciones*** sobre los puntajes
    + notifica a cada ***Participante*** de cada pareja que el partido finalizo
+   + notifica a ***Cupido*** que las dos parejas están disponibles para ser re-asignadas y la cancha esta disponible
+ - **Comunica cancha disponible**: notifica a ***Cupido*** que la cancha esta disponible
 
 ### Excepciones
  - **Cancelación del partido ignorado**: intento de cancelar partido ignorado/fallido
@@ -162,12 +164,13 @@ Mantendrá una mirada sobre los participantes que se encuentran dentro del predi
  - Esperando cancha
 
 ### Acciones
-
- **TODO - Definir acciones**
- 
- - Buscar pareja: **TBD**
- - Asigna cancha: **TBD**
- - Ingreso de un participante al predio: **TBD**
+ - **Buscar pareja**: busca dos participantes que no hayan jugado juntos anteriormente.
+ - **Notifica pareja encontrada**: notifica a cada ***Participante*** sobre su estado
+ - **Notifica pareja no encontrada**: notifica a ***Patova*** para que lo expulse del predio
+ - **Asigna cancha**: 
+    + Notifica a cada ***Participante*** sobre su estado
+    + Notifica a la ***Cancha*** sobre las parejas asignadas
+ - **Disuelve parejas**: notifica a cada ***Participante*** sobre su estado
 
 ### Eventos
  - **Ingreso de participante** -> Buscar pareja  
@@ -176,16 +179,9 @@ Mantendrá una mirada sobre los participantes que se encuentran dentro del predi
    + Si esta en estado Buscando local -> Espera evento **Pareja encontrada** 
    + Si esta en estado Buscando visitante y **NO** hay cancha disponible -> Espera evento **Cancha disponible** 
    + Sino -> Espera evento **Cancha disponible**
- - **Cancha disponible** -> Asigna cancha
-
- **TODO - Continuar con la limpieza desde aca**
-
- - Pareja no encontrada -> notifica al Patovica para que expulse al participante
-   + Si hay un participante sin pareja -> Busca pareja para el mismo
-   + Si NO hay un participante sin pareja -> Espera que ingrese un participante nuevo al predio
- - Ingreso de un participante al predio -> Busca pareja para el participante ingresante 
-
- - Partido cancelado -> Espera asignacion de cancha
- - Partido terminado ->  
-    + Si jugo k partidos -> abandona el predio y termina
-    + Si jugo menos de k partidos -> espera asignacion de pareja
+ - **Cancha disponible** 
+   + Si esta en estado Esperando Cancha -> Asigna cancha
+   + Sino espera evento -> **Pareja encontrada**
+ - **Pareja no encontrada** -> Notifica pareja no encontrada, espera eventos **Ingreso de participante** o **Salida de participante**
+ - **Partido cancelado** -> Espera evento **Cancha disponible**
+ - **Partido terminado** -> Disuelve parejas
