@@ -55,10 +55,10 @@ Permitiendo a la vez accionar ante potenciales subidas de la marea
    + Vacia
 
 ### Acciones
- - Cancela partido en curso: 
+ - **Cancela partido en curso**: 
    + notifica a ***Cupido*** que las dos parejas están disponibles para ser re-asignados
    + notifica a cada ***Participante*** de cada pareja que el partido se cancelo
- - Comunican resultados: 
+ - **Comunican resultados**: 
    + notifica a ***Organizador*** sobre el detalle del partido 
    + notifica a ***Tabla de posiciones*** sobre los puntajes
    + notifica a cada ***Participante*** de cada pareja que el partido finalizo
@@ -78,21 +78,21 @@ Permitiendo a la vez accionar ante potenciales subidas de la marea
 ## Organizador
 Proceso encargado de llevar el detalle de cada partido jugado en el dia.
 
-### Estados & Acciones
- - Actualizar resultado
+### Acciones
+ - **Actualizar tabla de resultados**: imprime el resultado de un partido
 
 ### Eventos
- - Nuevo resultado -> Actualiza la tabla de resultados
+ - **Nuevo resultado** -> Actualiza la tabla de resultados y espera evento **Nuevo resultado**
 
 ## Tabla de posiciones
 Proceso encargado de mantener la tabla de posiciones de los jugadores actualizada y
 ordenada por puntaje.
 
-### Estados & Acciones
- - Actualizar posiciones
+### Acciones
+ - **Actualizar tabla de posiciones**: imprime toda la tabla de posiciones actualizada
 
 ### Eventos
- - Nuevo resultado -> Actualiza la tabla de posiciones
+ - **Nuevo resultado** -> Actualiza la tabla de posiciones y espera evento **Nuevo resultado**
 
 ## Monitor de Marea
 Proceso encargado de hacer subir/bajar la marea de manera aleatoria.
