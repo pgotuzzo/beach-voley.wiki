@@ -3,33 +3,45 @@
 Va a haber un proceso por cada participante que se anote en el torneo. 
 De esta manera se va a poder centralizar el tracking del estado de cada uno de ellos.
 
-### Estados & Acciones
- - Incripcion al torneo: **TBD**
- - Espera al inicio del torneo: **TBD**
- - Intenta ingresar al predio: **TBD**
- - Abandona el predio: **TBD**
- - Espera asignacion de pareja: **TBD**
- - Espera asignacion de cancha: **TBD**
- - Espera resultado final: **TBD**
+### Estados (TODO - UML)
+ - No inscripto 
+ - Inscripto 
+   + Fuera del predio 
+     - Lista de espera
+   + En el predio
+     - Sin pareja
+     - Pareja asignada
+       + Sin cancha asignada
+       + Cancha asignada
+
+### Acciones
+ - **Inscripción al torneo**: envía solicitud de inscripción a ***Torneo***
+ - **Intenta ingresar al predio**: envía solicitud de ingreso a ***Patovica***
+ - **Chequeo de transición entre estados**: Se debe chequear que las transiciones sean validas entre estados. Chequeo interno
+
+### Excepciones
+ - **Inscripción al torneo no valida**: no se pudo inscribir al torneo
+ - **Ingreso al predio ignorado**: intento de ingreso al predio ignorado
+ - **Transición entre estados no valida**: no se respetan el diagrama de estados. 
 
 ### Eventos
- - Inscripcion al torneo exitosa ->
-    + **Si el torneo inicio** -> intenta ingresar al predio
-    + **Si el torneo NO inicio** -> espera al inicio del torneo
- - Inscripcion al torneo fallida -> finaliza (EXCEPTION!)
- - Inicio del torneo -> 
-    + **Si esta en el predio** -> espera asignacion de pareja
-    + **Si no esta en el predio** -> intenta ingresar al predio
- - Ingreso al predio -> busca una pareja
- - Pareja no disponible -> 
-    + **Si hay participantes en lista de espera** -> Abandona el predio por una tiempo aleatorio y vuelve a intentar ingresar al predio
-    + **Si NO hay participantes en lista de espera** -> espera asignacion de pareja 
- - Pareja encontrada -> Espera de asignacion de cancha
- - Cancha asignada -> Espera del resultado final
- - Partido cancelado -> Espera asignacion de cancha
- - Partido terminado ->  
-    + **Si jugo k partidos** -> abandona el predio y termina
-    + **Si jugo menos de k partidos** -> espera asignacion de pareja
+ - **Inscripción exitosa** -> 
+    + Si el torneo inicio -> Intenta ingresar al predio
+    + Sino -> Espera evento **Inicio del torneo**
+ - **Inscripción fallida** -> **Excepción** (Inscripción al torneo no valida)
+ - **Inicio del torneo** -> Intenta ingresar al predio
+ - **En lista de espera** -> Espera evento **Ingreso al predio**
+ - **Ingreso al predio fallido** -> **Excepción** (Ingreso al predio ignorado) 
+ - **Ingreso al predio** -> Espera evento **Pareja asignada** o **Expulsado del predio**
+ - **Expulsado del predio** -> 
+    + Si jugo K partidos -> **Finaliza**
+    + Sino -> Intentar ingresar al predio
+ - **Pareja asignada** -> Espera evento **Cancha asignada**
+ - **Cancha asignada** -> Espera evento **Partido terminado** o **Partido cancelado**
+ - **Partido cancelado** -> Espera evento **Cancha asignada**
+ - **Partido terminado** -> Espera evento **Pareja asignada** o **Expulsado del predio**
+
+***Notar que: "esperar", en este contexto significa "no hacer nada" hasta que otro proceso nos notifique que "algo sucedió". Y por ende si se esperan múltiples "eventos" se deberán crear sub-procesos paralelos que escuchen simultáneamente y sepan auto-relacionarse o que preferentemente nucleen en un mismo bloque de código el análisis de la notificación recibida***
 
 ## Cancha
 Por cada cancha disponible (C x F) habra un proceso que se encargara de gestionar los partidos asociados a la misma. 
@@ -102,7 +114,7 @@ A cargo del ingreso/salida del predio. Gestiona una lista de espera. Capacidad m
 
 ### Estados & Acciones
  - Ingreso del participante al predio: **TBD**
- - Salida del participante del predio: **TBD**
+ - Expulsar participante del predio: **TBD**
  - Actualizacion de la lista de espera: **TBD**
 
 ### Eventos
@@ -111,9 +123,9 @@ A cargo del ingreso/salida del predio. Gestiona una lista de espera. Capacidad m
    + **Si se alcanzo la capacidad maxima (M) y el participante esta en lista de espera** -> finaliza (EXCEPTION!)
    + **Si se alcanzo la capacidad maxima (M) y el participante NO esta en lista de espera** -> agrega participante a lista de espera
    + **Si no se alcanzo la capacidad maxima (M)** -> Ingreso del participante al predio
- - Intento de salida de un participante ->
-   + **Si hay un participante en lista de espera** -> Salida del participante e Ingreso del participante en lista de espera
-   + **Si NO hay un participante en lista de espera** -> Salida del participante
+ - Intento de expulsar un participante ->
+   + **Si hay un participante en lista de espera** -> Expulsa al participante e Ingreso del participante en lista de espera
+   + **Si NO hay un participante en lista de espera** -> No hace nada
 
 ## Cupido
 Mantendra una mirada sobre los participantes que se encuentran dentro del predio y la tabla de resultados, para de esta manera poder detectar parejas que compitan entre si.
@@ -130,7 +142,12 @@ Mantendra una mirada sobre los participantes que se encuentran dentro del predio
    + **Si no hay una pareja en espera** -> Forma pareja y Busca una pareja retadora
  - Cancha habilitada -> 
    + **Si hay 2 parejas a la espera** -> Asigna cancha
- - Pareja no encontrada -> notifica al participante que no hay pareja disponible
+ - Pareja no encontrada -> notifica al Patovica para que expulse al participante
    + **Si hay un participante sin pareja** -> Busca pareja para el mismo
    + **Si NO hay un participante sin pareja** -> Espera que ingrese un participante nuevo al predio
  - Ingreso de un participante al predio -> Busca pareja para el participante ingresante 
+
+ - Partido cancelado -> Espera asignacion de cancha
+ - Partido terminado ->  
+    + **Si jugo k partidos** -> abandona el predio y termina
+    + **Si jugo menos de k partidos** -> espera asignacion de pareja
