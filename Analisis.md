@@ -146,34 +146,46 @@ A cargo del ingreso/salida del predio. Gestiona una lista de espera. Capacidad m
 ### Eventos
  - **Intento de acceso** -> 
    + Si el participante esta en el predio -> **Excepción** (Ingreso reiterado)
-   + Si se alcanzo la capacidad maxima (M) y el participante esta en lista de espera -> **Excepción** (Entrada en lista de espera reiterado)
-   + Si se alcanzo la capacidad maxima (M) y el participante NO esta en lista de espera -> Ingresar a lista de espera y espera eventos **Intento de acceso** o **Intento de expulsar**
-   + Si no se alcanzo la capacidad maxima (M) -> Ingresar al predio y espera eventos **Intento de acceso** o **Intento de expulsar**
+   + Si se alcanzo la capacidad máxima (M) y el participante esta en lista de espera -> **Excepción** (Entrada en lista de espera reiterado)
+   + Si se alcanzo la capacidad máxima (M) y el participante NO esta en lista de espera -> Ingresar a lista de espera y espera eventos **Intento de acceso** o **Intento de expulsar**
+   + Si no se alcanzo la capacidad máxima (M) -> Ingresar al predio y espera eventos **Intento de acceso** o **Intento de expulsar**
  - **Intento de expulsar** -> 
    + Si el participante jugo K partidos -> Expulsar del predio
    + Si hay un participante en lista de espera -> Expulsar del predio
 
 ## Cupido
-Mantendra una mirada sobre los participantes que se encuentran dentro del predio y la tabla de resultados, para de esta manera poder detectar parejas que compitan entre si.
+Mantendrá una mirada sobre los participantes que se encuentran dentro del predio y la tabla de resultados, para de esta manera poder detectar parejas que compitan entre si.
 
-### Estados & Acciones
- - Buscar pareja para un participante: **TBD**
+### Estados
+ - Buscando local
+ - Buscando visitante
+ - Esperando cancha
+
+### Acciones
+
+ **TODO - Definir acciones**
+ 
+ - Buscar pareja: **TBD**
  - Asigna cancha: **TBD**
  - Ingreso de un participante al predio: **TBD**
 
 ### Eventos
- - Pareja encontrada ->
-   + **Si hay una pareja en espera y hay una cancha disponible** -> Asigna cancha a las parejas
-   + **Si hay una pareja en espera y NO hay cancha disponible** -> Espera a que una cancha se habilite
-   + **Si no hay una pareja en espera** -> Forma pareja y Busca una pareja retadora
- - Cancha habilitada -> 
-   + **Si hay 2 parejas a la espera** -> Asigna cancha
+ - **Ingreso de participante** -> Buscar pareja  
+ - **Salida de participante** -> Buscar pareja
+ - **Pareja encontrada** -> 
+   + Si esta en estado Buscando local -> Espera evento **Pareja encontrada** 
+   + Si esta en estado Buscando visitante y **NO** hay cancha disponible -> Espera evento **Cancha disponible** 
+   + Sino -> Espera evento **Cancha disponible**
+ - **Cancha disponible** -> Asigna cancha
+
+ **TODO - Continuar con la limpieza desde aca**
+
  - Pareja no encontrada -> notifica al Patovica para que expulse al participante
-   + **Si hay un participante sin pareja** -> Busca pareja para el mismo
-   + **Si NO hay un participante sin pareja** -> Espera que ingrese un participante nuevo al predio
+   + Si hay un participante sin pareja -> Busca pareja para el mismo
+   + Si NO hay un participante sin pareja -> Espera que ingrese un participante nuevo al predio
  - Ingreso de un participante al predio -> Busca pareja para el participante ingresante 
 
  - Partido cancelado -> Espera asignacion de cancha
  - Partido terminado ->  
-    + **Si jugo k partidos** -> abandona el predio y termina
-    + **Si jugo menos de k partidos** -> espera asignacion de pareja
+    + Si jugo k partidos -> abandona el predio y termina
+    + Si jugo menos de k partidos -> espera asignacion de pareja
