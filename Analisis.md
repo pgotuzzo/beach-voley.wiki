@@ -1,4 +1,7 @@
 # Procesos
+
+***Notar que: "esperar", en este contexto significa "no hacer nada" hasta que otro proceso nos notifique que "algo sucedió". Y por ende si se esperan múltiples "eventos" se deberán crear sub-procesos paralelos que escuchen simultáneamente y sepan auto-relacionarse o que preferentemente nucleen en un mismo bloque de código el análisis de la notificación recibida***
+
 ## Participante
 Va a haber un proceso por cada participante que se anote en el torneo. 
 De esta manera se va a poder centralizar el tracking del estado de cada uno de ellos.
@@ -41,25 +44,36 @@ De esta manera se va a poder centralizar el tracking del estado de cada uno de e
  - **Partido cancelado** -> Espera evento **Cancha asignada**
  - **Partido terminado** -> Espera evento **Pareja asignada** o **Expulsado del predio**
 
-***Notar que: "esperar", en este contexto significa "no hacer nada" hasta que otro proceso nos notifique que "algo sucedió". Y por ende si se esperan múltiples "eventos" se deberán crear sub-procesos paralelos que escuchen simultáneamente y sepan auto-relacionarse o que preferentemente nucleen en un mismo bloque de código el análisis de la notificación recibida***
-
 ## Cancha
 Por cada cancha disponible (C x F) habra un proceso que se encargara de gestionar los partidos asociados a la misma. 
 Permitiendo a la vez accionar ante potenciales subidas de la marea
 
-### Estados & Acciones
- - (Des)Habilita: **TBD**
- - Comienzo del partido: **TBD**
- - Cancela partido en curso: **TBD**
- - Comunican resultados: **TBD**
+### Estados (TODO - UML)
+ - Deshabilitada
+ - Habilitada
+   + Ocupada
+   + Vacia
+
+### Acciones
+ - Cancela partido en curso: 
+   + notifica a ***Cupido*** que las dos parejas están disponibles para ser re-asignados
+   + notifica a cada ***Participante*** de cada pareja que el partido se cancelo
+ - Comunican resultados: 
+   + notifica a ***Organizador*** sobre el detalle del partido 
+   + notifica a ***Tabla de posiciones*** sobre los puntajes
+   + notifica a cada ***Participante*** de cada pareja que el partido finalizo
+
+### Excepciones
+ - **Cancelación del partido ignorado**: intento de cancelar partido ignorado/fallido
+ - **Finalización del partido ignorado**: intento de finalizar el partido ignorado/fallido
 
 ### Eventos
- - Parejas asignadas -> Se deshabilita la cancha y comienzo del partido
- - Subida de la marea ->
-    + **Si hay un partido en curso** -> Cancela partido
-    + **Si NO hay un partido en curso** -> Se deshabilita la cancha
- - Bajada de la marea -> Se habilita la cancha
- - Finaliza partido -> Se habilita la cancha y se comunican los resultados
+ - **Subida de la marea** ->
+    + Si esta **Ocupada** -> Cancela partido
+    + Sino -> Espera evento **Bajada de marea**
+ - **Bajada de la marea** -> Espera eventos: **Subida de la marea** o **Parejas asignadas**
+ - **Parejas asignadas** -> Espera eventos: **Subida de la marea** o **Partido terminado**
+ - **Partido terminado** -> Comunica resultados y espera eventos: **Subida de la marea** o **Parejas asignadas**
 
 ## Organizador
 Proceso encargado de llevar el detalle de cada partido jugado en el dia.
