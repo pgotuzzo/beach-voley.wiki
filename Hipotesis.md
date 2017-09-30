@@ -1,4 +1,4 @@
-### Consideraciones que no estaban aclaradas en el enunciado y se tuvieron en cuenta
+Consideraciones que no estaban aclaradas en el enunciado y se tuvieron en cuenta.
 
 ## Inscriptos
 Va a haber I personas en total inscriptas en el torneo. Todos los inscriptos comienzan afuera del predio.
