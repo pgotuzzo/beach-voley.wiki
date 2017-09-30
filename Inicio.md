@@ -4,8 +4,8 @@
 
 ### Integrantes del grupo
 - **Francisco Lopez Destain**
-   - **Padron**: 
-   - **Mail**: 
+   - **Padron**: 94180
+   - **Mail**: flopezdestain@gmail.com
 
 - **Sebastian Rocha**
    - **Padron**: 93247
