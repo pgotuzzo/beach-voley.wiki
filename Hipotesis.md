@@ -17,8 +17,8 @@ Formación de parejas:
 Una persona se va a encargar de formar las parejas para los partidos. Los participantes se comunicaran con esta persona para conseguir pareja.
 
 Salida del predio:
-A) La persona encargada de formar las pareja le va a avisar a los participantes que no puedan formar equipo que deben retirarse del predio.
-B) La persona encargada de controlar la entrada al predio le va a avisar a los participantes que [ponga lógica aquí] que deben retirarse del predio.
+La persona encargada de formar las pareja le va a avisar a los participantes que no puedan formar equipo.
+La persona que haya jugado K partidos o no puedan formar equipo saldra del predio avisandole a la persona que controla la entrada.
 
 Mareas:
 Cada un tiempo al azar espera un tiempo aleatorio entre tMmin y tMmax (distribuido uniformemente), la marea tendrá una probabilidad de pMsubir de subir, una probabilidad pMbaja de bajar y una probabilidad 1-pMbaja-pMsubir de mantenerse como esta.
