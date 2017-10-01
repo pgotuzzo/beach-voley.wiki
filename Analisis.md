@@ -2,6 +2,9 @@
 
 ***Notar que: "esperar", en este contexto significa "no hacer nada" hasta que otro proceso nos notifique que "algo sucedió". Y por ende si se esperan múltiples "eventos" se deberán crear sub-procesos paralelos que escuchen simultáneamente y sepan auto-relacionarse o que preferentemente nucleen en un mismo bloque de código el análisis de la notificación recibida***
 
+Se van correr los siguientes procesos:
+[Participante](https://github.com/pgotuzzo/beach-voley/wiki/Participante)
+
 ## Cancha
 Por cada cancha disponible (C x F) habra un proceso que se encargara de gestionar los partidos asociados a la misma. 
 Permitiendo a la vez accionar ante potenciales subidas de la marea
