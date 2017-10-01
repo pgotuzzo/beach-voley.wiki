@@ -48,11 +48,11 @@ otra opción (sin patova):
 - **Todos los participantes comparten un semáforo que representa la entrada al campo** ->  Cuando un participante intenta entrar (esto puede ser con o sin el tiempo de espera) hace un _wait_ sobre este semáforo que se encuentra inicializado con M (capacidad máxima del campo), cuando se va del campo hace un _signal_
 
 ### Cupido
-- **Los participantes que entran al predio tienen un _fifo_ para pedir un participante como compañero** ->  Cuando un participante quiere armar grupo le manda un mensaje por un _fifo_ a cupido, informandole con cuantas personas jugo (con este numero cupido puede esperar esa cantidad de mensajes), cupido espera un mensaje de largo #cantDeJugadore*sizeof(pid) que es la lista con los pids con los que ya jugo (esta informacion sino podria sacarla del que va llevando los partidos del dia, pero tendria que hacer una especia de query de la onda dame todos los pids que jugaron con este pid, me parece que esto la puede llegar a complicar mas, no?).
+	- **Los participantes que entran al predio tienen un _fifo_ para pedir un participante como compañero** Cuando un participante quiere armar grupo le manda un mensaje por un _fifo_ a cupido, informandole con cuantas personas jugo (con este numero cupido puede esperar esa cantidad de mensajes), cupido espera un mensaje de largo #cantDeJugadore*sizeof(pid) que es la lista con los pids con los que ya jugo (esta informacion sino podria sacarla del que va llevando los partidos del dia, pero tendria que hacer una especia de query de la onda dame todos los pids que jugaron con este pid, me parece que esto la puede llegar a complicar mas, no?).
 
-Con esta info mas la cantidad de personas que hay en el predio cupido deberia poder determinar si le puede dar equipo o se tiene que ir.
+	Con esta info mas la cantidad de personas que hay en el predio cupido deberia poder determinar si le puede dar equipo o se tiene que ir.
 
-El jugador se queda esperando en el mismo _fifo_ que cupido le conteste si tiene equipo o se tiene que ir. En el mensaje que le contesta, si tiene equipo le manda después otro mensaje que informa una forma de comunicarse con la cancha y cual fue el jugador con el que le toco el equipo.
+	El jugador se queda esperando en el mismo _fifo_ que cupido le conteste si tiene equipo o se tiene que ir. En el mensaje que le contesta, si tiene equipo le manda después otro mensaje que informa una forma de comunicarse con la cancha y cual fue el jugador con el que le toco el equipo.
 
 
 ### Cancha
