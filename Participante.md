@@ -62,4 +62,5 @@ Aca el jugador o se va a buscar su cancha o se va del predio. Si se va del predi
 ### Cancha
 #### Los participantes que tienen asignada una cancha tienen un _fifo_ para comunicarse
 Por el _fifo_ que tienen para comunicarse con la cancha le van avisando que llegaron, y quien es su equipo. Cuando se encuentran los 4 jugadores en la cancha, la cancha espera la duración del partido con un sleep (hay que agregar otra variable de config para generar el tiempo aleatorio) y les devuelve a cada jugador el resultado por el mismo fifo (esta info también se la va a mandar a los organizadores del torneo). La cancha también puede contestar antes que termine el partido avisando que el partido se cancelo. Si le escribís a una cancha inundada debería consestarte inmediatamente que el partido esta cancelado.
+
 Acá el jugador debería almacenar esta info y volver a cupido siempre.
