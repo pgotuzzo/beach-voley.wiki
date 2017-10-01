@@ -56,7 +56,7 @@ Con esta info mas la cantidad de personas que hay en el predio cupido deberia po
 
 El jugador se queda esperando en el mismo _fifo_ que cupido le conteste si tiene equipo o se tiene que ir. En el mensaje que le contesta, si tiene equipo le manda después otro mensaje que informa una forma de comunicarse con la cancha y cual fue el jugador con el que le toco el equipo.
 
-Aca el jugador o se va a buscar su cancha o se va y le avisa al patova que se fue con el mecanismo de comunicacion que hayan arreglado en el punto anterior.
+Aca el jugador o se va a buscar su cancha o se va del predio. Si se va del predio le avisa al patova que se fue con el mecanismo de comunicación que hayan arreglado en el punto anterior o le hace un _signal_ al semáforo que representa la entrada al predio si se eligio la opcion de no usar el patova.
 
 
 ### Cancha
