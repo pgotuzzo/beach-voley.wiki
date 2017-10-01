@@ -3,7 +3,7 @@ Consideraciones que no estaban aclaradas en el enunciado y se tuvieron en cuenta
 ## Inscriptos
 Va a haber I personas en total inscriptas en el torneo. Todos los inscriptos comienzan afuera del predio.
 
-## Entrada de personas al predio **(elegir una)**
+## Entrada de personas al predio (elegir una)
 1. Todos los participantes están esperando fuera del predio. Una persona controla la entrada y deja pasar participantes al azar.
 2. Todos los participantes esta esperando fuera del predio. Cada participante fuera del predio espera un tiempo aleatorio entre tEmin y tEmax (distribuido uniformemente), y luego intenta entrar. Una persona controla la entrada y si cuando el participante quiere entrar el predio esta lleno lo va a hacer esperar afuera en una cola.
 
