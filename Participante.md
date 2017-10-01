@@ -56,10 +56,10 @@ Con esta info mas la cantidad de personas que hay en el predio cupido deberia po
 
 El jugador se queda esperando en el mismo _fifo_ que cupido le conteste si tiene equipo o se tiene que ir. En el mensaje que le contesta, si tiene equipo le manda después otro mensaje que informa una forma de comunicarse con la cancha y cual fue el jugador con el que le toco el equipo.
 
-Aca el jugador o se va a buscar su cancha o se va del predio. Si se va del predio le avisa al patova que se fue con el mecanismo de comunicación que hayan arreglado en el punto anterior o le hace un _signal_ al semáforo que representa la entrada al predio si se eligio la opcion de no usar el patova.
+Aca el jugador o se va a buscar su cancha o se va del predio. Si se va del predio le avisa al patova que se fue con el mecanismo de comunicación que hayan arreglado en el punto anterior o le hace un _signal_ al semáforo que representa la entrada al predio si se eligió la opción de no usar el patova.
 
 
 ### Cancha
 #### Los participantes que tienen asignada una cancha tienen un _fifo_ para comunicarse
-Por el fifo que tienen para comunicarse con la cancha le van avisando que llegaron, y quien es su equipo. Cuando se encuentran los 4 jugadores en la cancha, la cancha espera la duracion del partido con un sleep (hay que agregar otra variable de config para generar el tiempo aleatorio) y les devuelve a cada jugador el resultado por el mismo fifo (esta info también se la va a mandar a los organizadores del torneo).
+Por el _fifo_ que tienen para comunicarse con la cancha le van avisando que llegaron, y quien es su equipo. Cuando se encuentran los 4 jugadores en la cancha, la cancha espera la duración del partido con un sleep (hay que agregar otra variable de config para generar el tiempo aleatorio) y les devuelve a cada jugador el resultado por el mismo fifo (esta info también se la va a mandar a los organizadores del torneo). La cancha también puede contestar antes que termine el partido avisando que el partido se cancelo. Si le escribís a una cancha inundada debería consestarte inmediatamente que el partido esta cancelado.
 Acá el jugador debería almacenar esta info y volver a cupido siempre.
