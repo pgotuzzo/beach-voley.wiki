@@ -38,3 +38,14 @@ De esta manera se va a poder centralizar el tracking del estado de cada uno de e
  - **Cancha asignada** -> Espera evento **Partido terminado** o **Partido cancelado**
  - **Partido cancelado** -> Espera evento **Cancha asignada**
  - **Partido terminado** -> Espera evento **Pareja asignada** o **Expulsado del predio**
+
+## IPCs
+### Patova
+- **Tienen un _pipe_ en el cual el participante le escribe al patova que quiere entrar** -> El _pipe_ o lo que se use para crear el _pipe_ se pasa por parámetro cuando se crea el participante (especificar cuando se defina). En el mensaje que le manda al patova tiene que tener alguna forma de identificar el _lock_ (especificar cuando se defina)(puede ser otra forma de ipc si se les ocurre) que debe activar para dejarlo pasar.
+- **Tienen un lock que el patova puede liberar avisandole al participante que lo deja ingresar** -> Después de que el participante manda el mensaje al patova de que quiere entrar, se queda esperando con un _wait_ sobre el _lock_ que creo (inicializado en cero) que le avisa que puede entrar cuando el patova haga un _signal_.
+- **
+
+
+
+### Cupido
+### Cancha
