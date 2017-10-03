@@ -2,31 +2,18 @@ Va a haber un proceso por cada participante que se anote en el torneo.
 De esta manera se va a poder centralizar el tracking del estado de cada uno de ellos.
 
 ## Estados
-opcion B - (Con patova)
- - Fuera del predio
-   - Esperando para intentar entrar
-   - En cola para entrar
- - En el predio
-   - Esperando pareja
-   - Jugando
-
-opcion B - (Sin patova)
  - Esperando para entrar
  - Esperando pareja
  - Jugando
 
 ## Acciones
- - **Intenta ingresar al predio**: envía solicitud de ingreso a ***Patovica*** (o checkea si esta lleno directamente, si lo implementamos solo con el semaforo) y espera hasta poder entrar.
+ - **Ingresar al predio**: espera en el acceso hasta poder entrar al predio.
  - **Pedir asignación de pareja**: enviá solicitud de pareja a ***Cupido***.
  - **Jugar partido**: va a una cancha a jugar un partido.
  - **Salir del predio**: se retira del predio.
 
 ## IPCs
-### [Patova](https://github.com/pgotuzzo/beach-voley/wiki/Patova)
-- **Tienen un _pipe_ en el cual el participante le escribe al patova que quiere entrar** -> El _pipe_ o lo que se use para crear el _pipe_ se pasa por parámetro cuando se crea el participante (especificar cuando se defina). En el mensaje que le manda al patova tiene que tener alguna forma de identificar el _fifo_ (especificar cuando se defina) al que debe reponder para dejarlo pasar (propongo esto, pq me parece medio caco que ya lo sepa desde que se crean todos los participantes).
-- **Tienen un _fifo_ en que el patova le escribe avisandole al participante que lo deja ingresar** -> Después de que el participante manda el mensaje al patova de que quiere entrar, se queda esperando con un mensaje sobre el _fifo_ que le paso al patova en el mensaje anterior. El patova le manda un mensaje cuando puede ingresar al predio y le da alguna acceso a un semaforo o un _fifo_ o algun otro ipc para que avise cuando se va (de vuelta hago que se lo pase el patova pq no me parece que tenga sentido que el participante conozca el ipc ni bien se crea). El mensaje también debería darle información de sobre como comunicarse con cupido (cupido deberia crear un _fifo_ para comunicarse o algo asi).
-
-otra opción (sin patova):
+### Participante
 - **Todos los participantes comparten un semáforo que representa la entrada al campo** ->  Cuando un participante intenta entrar (esto puede ser con o sin el tiempo de espera) hace un _wait_ sobre este semáforo que se encuentra inicializado con M (capacidad máxima del campo), cuando se va del campo hace un _signal_
 
 
