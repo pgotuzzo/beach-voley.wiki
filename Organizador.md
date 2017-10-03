@@ -15,6 +15,8 @@ Proceso encargado de llevar el detalle de cada partido jugado en el día. Manten
 ## IPCs
 ### [Participante](https://github.com/pgotuzzo/beach-voley/wiki/Participante)
 #### El organizador tiene un _fifo_ o _pipe_ donde recibe tareas
+Como el único que lee de acá es este proceso asi que no debería ser necesario un lock. (Comprobar que no este flaiando)
+
 Las tareas pueden venir del participante o de la cancha, (hay que hacer un tipo de datos para esto que onda tenga que tipo de pedido es y la info que necesita el mensaje).
 Cuando un participante quiere armar grupo le manda un mensaje por este _fifo_ su pid. Si el torneo ya empezó el organizador trata de armarle pareja, si no le consigue pareja y ya esta el predio lleno le dice que se vaya a uno de los que esta esperando pareja al azar (que no sea el que le mando el mensaje, tipo para que haya recambio), si el predio no esta lleno lo deja al jugador esperando y se queda el esperando por una tarea nueva. Si le consigue pareja anota en algun lugar que esos dos jugadores pueden ir juntos y les busca oponentes buscando otros dos que ya estén marcados para ir juntos, si no encuentra oponentes, trata de armar otra pareja, si no puede se va a buscar otra tarea. Si consigue dos parejas que puedan jugar les busca cancha, si no encuentra va a buscar otra tarea, si encuentra les avisa a los participantes y trata de crear mas parejas y armar mas partidos, cuando no puede va a esperar otra tarea.
 
