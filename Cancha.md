@@ -8,24 +8,19 @@ Permitiendo a la vez accionar ante potenciales subidas de la marea
    + Vacia
 
 ### Acciones
- - **Cancela partido**: 
-   + notifica a ***Cupido*** que las dos parejas están disponibles para ser re-asignados
-   + notifica a cada ***Participante*** de cada pareja que el partido se cancelo
- - **Comunica resultados**: 
-   + notifica a ***Organizador*** sobre el detalle del partido 
-   + notifica a ***Tabla de posiciones*** sobre los puntajes
-   + notifica a cada ***Participante*** de cada pareja que el partido finalizo
-   + notifica a ***Cupido*** que las dos parejas están disponibles para ser re-asignadas y la cancha esta disponible
- - **Comunica cancha disponible**: notifica a ***Cupido*** que la cancha esta disponible
+ - **Cancela partido**: notifica a cada ***Participante*** de cada pareja que el partido se cancelo
+ - **Jugar partido**: se espera una cantidad aleatoria de tiempo y se genera un resultado aleatorio posible.
+ - **Comunica resultados**: notifica a ***Organizador*** sobre el detalle del partido
 
-### Excepciones
- - **Cancelación del partido ignorado**: intento de cancelar partido ignorado/fallido
- - **Finalización del partido ignorado**: intento de finalizar el partido ignorado/fallido
+## IPCs
+### [Organizador](https://github.com/pgotuzzo/beach-voley/wiki/Organizador)
+#### El organizador tiene un _fifo_ o _pipe_ donde recibe tareas
+Avisa el resultado de los partidos por esta cola. Si se inunda la cancha avisa por esta cola. (Como la cancha no sera asignada hasta que no vuelva el resultado del partido, no debería haber riesgo de que se asigne una cancha inundada, ya que en vez del mensaje de fin de partido llega el de que esta inundada).
 
-### Eventos
- - **Subida de la marea** ->
-    + Si esta **Ocupada** -> Cancela partido
-    + Sino -> Espera evento **Bajada de marea**
- - **Bajada de la marea** -> Espera eventos: **Subida de la marea** o **Parejas asignadas**
- - **Parejas asignadas** -> Espera eventos: **Subida de la marea** o **Partido terminado**
- - **Partido terminado** -> Comunica resultados y espera eventos: **Subida de la marea** o **Parejas asignadas**
+### [Participante](https://github.com/pgotuzzo/beach-voley/wiki/Participante)
+#### Cada cancha tiene dos semáforos para comunicarse con los participantes
+Un semáforo es sobre el que se queda esperando hasta que se presenten los cuatro participantes, en el otro los participantes se quedan esperando mientras se juega el partido. Cuando termina el partido se liberan los semáforos en los que esperan los participantes, después vuelve a esperar en el otro semáforo que aparezcan nuevos participantes.
+
+### [Monitor de Marea](https://github.com/pgotuzzo/beach-voley/wiki/Monitor-de-Marea)
+#### La cancha tiene un signal handler por si se inunda
+Cuando la marea sube el monitor de marea manda una señal, si hay un partido en curso se liberan los participantes. Manda un mensaje a la cancha avisando que se inundo.
