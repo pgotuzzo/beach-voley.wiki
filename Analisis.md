@@ -1,3 +1,9 @@
+# Problema
+
+Se va a resolver la simulación teniendo en cuenta los siguientes requerimientos funcionales y no funcionales (agregar el enunciado de alguna forma).
+
+Los datos que no se especificaron en el enunciado están redactados en las [Hipotesis](https://github.com/pgotuzzo/beach-voley/wiki/Hipotesis).
+
 # Procesos
 
 ***Notar que: "esperar", en este contexto significa "no hacer nada" hasta que otro proceso nos notifique que "algo sucedió". Y por ende si se esperan múltiples "eventos" se deberán crear sub-procesos paralelos que escuchen simultáneamente y sepan auto-relacionarse o que preferentemente nucleen en un mismo bloque de código el análisis de la notificación recibida***
