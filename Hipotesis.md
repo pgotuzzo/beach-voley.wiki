@@ -3,7 +3,7 @@ Consideraciones que no estaban aclaradas en el enunciado y se tuvieron en cuenta
 ## Inscriptos
 Va a haber I personas en total inscriptas en el torneo. Todos los inscriptos comienzan afuera del predio.
 
-## Entrada de personas al predio (elegir una)
+## Entrada de personas al predio
 Todos los participantes están esperando fuera del predio. Cuando hay lugar entra uno al azar. (podemos usar una cola si no les gusta al azar)
 
 ## Reentrada de personas al predio
@@ -21,5 +21,8 @@ El organizador le va a avisar a los participantes que no puedan formar equipo o 
 ## Mareas
 Cada un tiempo al azar espera un tiempo aleatorio entre tMmin y tMmax (distribuido uniformemente), la marea tendrá una probabilidad de pMsubir de subir, una probabilidad pMbaja de bajar y una probabilidad 1-pMbaja-pMsubir de mantenerse como esta.
 
-## Condición de corte
+## Duración de los partidos
+Cada partido tiene una dura un tiempo aleatorio entre tPmin y tPmax (distribuido uniformemente).
+
+## Fin del torneo
 El torneo termina cuando todos los I inscritos jugaron sus K partidos. O...
