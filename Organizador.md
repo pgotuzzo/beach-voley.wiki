@@ -29,7 +29,11 @@ Lo de como armar las parejas lo tire asi no mas, se puede mejorar o hacer difere
 
 ### [Cancha](https://github.com/pgotuzzo/beach-voley/wiki/Cancha)
 #### El organizador tiene un _fifo_ o _pipe_ donde recibe tareas
-Cuando se completa un partido la cancha manda un mensaje informando el resultado. Cuando la cancha se inunda también le avisa por este _fifo_.
+Cuando se completa un partido la cancha manda un mensaje informando el resultado. Se marcan a los participantes y la cancha como libres.
+
+Cuando la cancha se inunda también le avisa por este _fifo_. Se marcan a los participantes como libres y la cancha como inundada.
+
+Cuando deja de estar inundada también le avisa por este _fifo_. Se marca la cancha como libre.
 
 ### [Tabla de posiciones](https://github.com/pgotuzzo/beach-voley/wiki/Tabla-de-posiciones)
 #### Tiene una memoria compartida con la tabla de posiciones
