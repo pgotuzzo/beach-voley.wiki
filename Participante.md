@@ -10,6 +10,7 @@ Va a haber un proceso por cada participante que se anote en el torneo.
  - **Pedir asignación de pareja**: enviá solicitud de pareja a ***Organizador***.
  - **Jugar partido**: va a una cancha a jugar un partido.
  - **Salir del predio**: se retira del predio.
+ - **Irse del torneo*: se retira del torneo.
 
 ## IPCs
 ### Participante
