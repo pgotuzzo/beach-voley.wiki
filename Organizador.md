@@ -15,11 +15,15 @@ Proceso encargado de llevar el detalle de cada partido jugado en el día. Manten
 ## IPCs
 ### [Participante](https://github.com/pgotuzzo/beach-voley/wiki/Participante)
 #### El organizador tiene un _fifo_ o _pipe_ donde recibe tareas
-Las tareas pueden venir del participante o de la cancha, (hay que hacer un tipo de datos para esto que onda tenga que tipo de pedido es y la info que necesita el mensaje)
-Cuando un participante quiere armar grupo le manda un mensaje por este _fifo_ su pid. El organizador trata de armarle pareja, si no le consigue pareja y ya esta el predio lleno le dice que se vaya a uno de los que esta esperando pareja al azar (que no sea el que le mando el mensaje, tipo para que haya recambio), si el predio no esta lleno lo deja al jugador esperando y se queda el esperando por una tarea nueva. Si le consigue pareja anota en algun lugar que esos dos jugadores pueden ir juntos y les busca oponentes buscando otros dos que ya estén marcados para ir juntos, si no encuentra oponentes, trata de armar otra pareja, si no puede se va a buscar otra tarea. Si consigue dos parejas que puedan jugar les busca cancha, si no encuentra va a buscar otra tarea, si encuentra les avisa a los participantes y trata de crear mas parejas y armar mas partidos, cuando no puede va a esperar otra tarea.
+Las tareas pueden venir del participante o de la cancha, (hay que hacer un tipo de datos para esto que onda tenga que tipo de pedido es y la info que necesita el mensaje).
+Cuando un participante quiere armar grupo le manda un mensaje por este _fifo_ su pid. Si el torneo ya empezó el organizador trata de armarle pareja, si no le consigue pareja y ya esta el predio lleno le dice que se vaya a uno de los que esta esperando pareja al azar (que no sea el que le mando el mensaje, tipo para que haya recambio), si el predio no esta lleno lo deja al jugador esperando y se queda el esperando por una tarea nueva. Si le consigue pareja anota en algun lugar que esos dos jugadores pueden ir juntos y les busca oponentes buscando otros dos que ya estén marcados para ir juntos, si no encuentra oponentes, trata de armar otra pareja, si no puede se va a buscar otra tarea. Si consigue dos parejas que puedan jugar les busca cancha, si no encuentra va a buscar otra tarea, si encuentra les avisa a los participantes y trata de crear mas parejas y armar mas partidos, cuando no puede va a esperar otra tarea.
 
 #### Los participantes tienen un fifo o pipe para escuchar la respuesta del organizador
 Cuando el organizador tiene algo para avisarles: que les encontró equipo (con la info del semaforo que representa la cancha), que terminaron los partidos o que se vayan del predio lo hace por este _fifo_.
+
+El comienzo del torneo lo debería poder manejar el organizador sabiendo cuando ya entraron 10 personas al predio, en la tabla de info que tiene puede saber que personas entraron (las que mandaron mensaje pidiendo equipo) y que personas se fueron (pq el las saco), los que están jugando los que ya están emparejadas etc.
+
+Lo de como armar las parejas lo tire asi no mas, se puede mejorar o hacer diferente.
 
 ### [Cancha](https://github.com/pgotuzzo/beach-voley/wiki/Cancha)
 #### El organizador tiene un _fifo_ o _pipe_ donde recibe tareas
