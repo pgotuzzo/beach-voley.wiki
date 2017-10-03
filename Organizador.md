@@ -10,18 +10,21 @@ Proceso encargado de llevar el detalle de cada partido jugado en el día. Manten
  - **Notifica pareja no encontrada**: notifica al participante que debe irse del predio
  - **Notifica partidos terminados**: notifica al participante que jugo todos sus partidos
  - **Actualizar tabla de resultados**: comunica a la tabla de resultados los puntos que se van sumando.
+ - **Finalizar torneo**: comunica a todos que termino el torneo.
 
-### Eventos
- - **Ingreso de participante** -> Buscar pareja  
- - **Salida de participante** -> Buscar pareja
- - **Pareja encontrada** -> 
-   + Si esta en estado Buscando local -> Espera evento **Pareja encontrada** 
-   + Si esta en estado Buscando visitante y **NO** hay cancha disponible -> Espera evento **Cancha disponible** 
-   + Sino -> Espera evento **Cancha disponible**
- - **Cancha disponible** 
-   + Si esta en estado Esperando Cancha -> Asigna cancha
-   + Sino espera evento -> **Pareja encontrada**
- - **Pareja no encontrada** -> Notifica pareja no encontrada, espera eventos **Ingreso de participante** o **Salida de participante**
- - **Partido cancelado** -> Espera evento **Cancha disponible**
- - **Partido terminado** -> Disuelve parejas
- - **Nuevo resultado** -> Actualiza la tabla de resultados y espera evento **Nuevo resultado**
+## IPCs
+### [Participante](https://github.com/pgotuzzo/beach-voley/wiki/Participante)
+#### El organizador tiene un _fifo_ o _pipe_ donde recibe tareas
+Las tareas pueden venir del participante o de la cancha, (hay que hacer un tipo de datos para esto que onda tenga que tipo de pedido es y la info que necesita el mensaje)
+Cuando un participante quiere armar grupo le manda un mensaje por este _fifo_ su pid. El organizador trata de armarle pareja, si no le consigue pareja y ya esta el predio lleno le dice que se vaya a uno de los que esta esperando pareja al azar (que no sea el que le mando el mensaje, tipo para que haya recambio), si el predio no esta lleno lo deja al jugador esperando y se queda el esperando por una tarea nueva. Si le consigue pareja anota en algun lugar que esos dos jugadores pueden ir juntos y les busca oponentes buscando otros dos que ya estén marcados para ir juntos, si no encuentra oponentes, trata de armar otra pareja, si no puede se va a buscar otra tarea. Si consigue dos parejas que puedan jugar les busca cancha, si no encuentra va a buscar otra tarea, si encuentra les avisa a los participantes y trata de crear mas parejas y armar mas partidos, cuando no puede va a esperar otra tarea.
+
+#### Los participantes tienen un fifo o pipe para escuchar la respuesta del organizador
+Cuando el organizador tiene algo para avisarles: que les encontró equipo (con la info del semaforo que representa la cancha), que terminaron los partidos o que se vayan del predio lo hace por este _fifo_.
+
+### [Cancha](https://github.com/pgotuzzo/beach-voley/wiki/Cancha)
+#### El organizador tiene un _fifo_ o _pipe_ donde recibe tareas
+Cuando se completa un partido la cancha manda un mensaje informando el resultado. Cuando la cancha se inunda también le avisa por este _fifo_.
+
+### [Tabla de posiciones](https://github.com/pgotuzzo/beach-voley/wiki/Tabla-de-posiciones)
+#### Tiene una memoria compartida con la tabla de posiciones
+Cada vez que una cancha le informa que se termino un partido, actualiza los datos de los equipos que jugaron juntos y los puntos de cada jugador, los puntos se encuentran en esta memoria compartida. Hay un lock asociado a la memoria.
