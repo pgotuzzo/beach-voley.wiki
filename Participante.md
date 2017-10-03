@@ -13,7 +13,8 @@ Va a haber un proceso por cada participante que se anote en el torneo.
 
 ## IPCs
 ### Participante
-- **Todos los participantes comparten un semáforo que representa la entrada al campo** ->  Cuando un participante intenta entrar (esto puede ser con o sin el tiempo de espera) hace un _wait_ sobre este semáforo que se encuentra inicializado con M (capacidad máxima del campo), cuando se va del campo hace un _signal_
+#### Todos los participantes comparten un semáforo que representa la entrada al campo
+Cuando un participante intenta entrar (esto puede ser con o sin el tiempo de espera) hace un _wait_ sobre este semáforo que se encuentra inicializado con M (capacidad máxima del campo), cuando se va del campo hace un _signal_
 
 ### [Organizador](https://github.com/pgotuzzo/beach-voley/wiki/Organizador)
 #### Los participantes tienen un _fifo_ o _pipe_ para pedir un participante como compañero
