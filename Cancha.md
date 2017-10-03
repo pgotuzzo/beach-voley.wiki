@@ -23,4 +23,4 @@ Un semáforo es sobre el que se queda esperando hasta que se presenten los cuatr
 
 ### [Monitor de Marea](https://github.com/pgotuzzo/beach-voley/wiki/Monitor-de-Marea)
 #### La cancha tiene un signal handler por si se inunda
-Cuando la marea sube el monitor de marea manda una señal, si hay un partido en curso se liberan los participantes. Manda un mensaje a la cancha avisando que se inundo.
+Cuando la marea sube o baja el monitor de marea manda una señal. Si la marea tapo la cancha y hay un partido en curso se liberan los participantes y manda un mensaje al organizador avisando que se inundo. Si la marea bajo manda un mensaje al organizador avisando que ya puede ser asignada nuevamente.
