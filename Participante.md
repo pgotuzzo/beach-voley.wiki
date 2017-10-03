@@ -21,10 +21,6 @@ opcion B - (Sin patova)
  - **Jugar partido**: va a una cancha a jugar un partido.
  - **Salir del predio**: se retira del predio.
 
-## Atributos
- - **Parejas**: se retira del predio.
-
-
 ## IPCs
 ### [Patova](https://github.com/pgotuzzo/beach-voley/wiki/Patova)
 - **Tienen un _pipe_ en el cual el participante le escribe al patova que quiere entrar** -> El _pipe_ o lo que se use para crear el _pipe_ se pasa por parámetro cuando se crea el participante (especificar cuando se defina). En el mensaje que le manda al patova tiene que tener alguna forma de identificar el _fifo_ (especificar cuando se defina) al que debe reponder para dejarlo pasar (propongo esto, pq me parece medio caco que ya lo sepa desde que se crean todos los participantes).
