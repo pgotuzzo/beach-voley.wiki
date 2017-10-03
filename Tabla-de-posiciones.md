@@ -1,8 +1,9 @@
-Proceso encargado de mantener la tabla de posiciones de los jugadores actualizada y
-ordenada por puntaje.
+Proceso encargado de mantener la tabla de posiciones de los jugadores actualizada y ordenada por puntaje.
 
 ### Acciones
- - **Actualizar tabla de posiciones**: imprime toda la tabla de posiciones actualizada
+ - **Mostrar tabla de posiciones**: imprime toda la tabla de posiciones actualizada
 
-### Eventos
- - **Nuevo resultado** -> Actualiza la tabla de posiciones y espera evento **Nuevo resultado**
+## IPCs
+### [Organizador](https://github.com/pgotuzzo/beach-voley/wiki/Organizador)
+#### Tiene una memoria compartida con la tabla de posiciones
+Cuando alguien consulta para mostrar la tabla de posiciones se lee la memoria compartida y se imprime por pantalla
