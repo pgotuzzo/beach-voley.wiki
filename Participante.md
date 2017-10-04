@@ -24,7 +24,7 @@ El que implemente esto que elija o usa un _pipe_ que se crea en el main y se pas
 
 Los mensajes deberian tener una estructura tipo: (es un struct simple)
 
-{pid, fifoRespuesta, resultadoEquipo1, resultadoEquipo2}
+{pid, fifoRespuesta, resultadoEquipo1, resultadoEquipo2, canchaInundada}
 
 #### Los participantes tienen un _fifo_ para escuchar la respuesta del organizador
 El participante se queda esperando en otro _fifo_ que el organizador le conteste si tiene pareja, se tiene que ir o si ya completo todos sus partidos.
