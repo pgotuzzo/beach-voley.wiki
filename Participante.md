@@ -20,7 +20,7 @@ Cuando un participante intenta entrar hace un _wait_ sobre este semáforo que se
 ### [Organizador](https://github.com/pgotuzzo/beach-voley/wiki/Organizador)
 #### Los participantes tienen un _fifo_ o _pipe_ para pedir un participante como compañero
 Cuando un participante quiere armar grupo le manda un mensaje por un _fifo_ al organizador, informándole cual es su pid.
-El que implemente esto que elija o usa un _pipe_ que se crea en el main y se pasa a los participantes (que lo abren como escritura) y al organizador (que lo abre como lectura) o se pasa un nombre de archivo a los participantes y al organizador y se crea un _fifo_.
+El que implemente esto que elija o usa un _pipe_ que se crea en el main y se pasa a los participantes (que lo abren como escritura) y al organizador (que lo abre como lectura) o se pasa un nombre de archivo a los participantes y al organizador y se crea un _fifo_. TIENE QUE SER LA MISMA IMPLEMENTACIÓN QUE SE USE EN CANCHA.
 
 Los mensajes deberian tener una estructura tipo: (es un struct simple)
 
