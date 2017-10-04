@@ -21,13 +21,19 @@ Cuando un participante intenta entrar hace un _wait_ sobre este semáforo que se
 #### Los participantes tienen un _fifo_ o _pipe_ para pedir un participante como compañero
 Cuando un participante quiere armar grupo le manda un mensaje por un _fifo_ al organizador, informándole cual es su pid.
 El que implemente esto que elija o usa un _pipe_ que se crea en el main y se pasa a los participantes (que lo abren como escritura) y al organizador (que lo abre como lectura) o se pasa un nombre de archivo a los participantes y al organizador y se crea un _fifo_.
+
 Los mensajes deberian tener una estructura tipo: (es un struct simple)
+
 {pid, fifoRespuesta, resultadoEquipo1, resultadoEquipo2}
 
-#### Los participantes tienen un _fifo_ o _pipe_ para escuchar la respuesta del organizador
-El participante se queda esperando en otro _fifo_ que el organizador le conteste si tiene pareja, se tiene que ir o si ya completo todos sus partidos. Si tiene equipo el mensaje informa una forma de comunicarse con la cancha y cual fue el jugador con que le toco (la info del jugador no es necesaria en realidad, la dejo por ahora por las dudas, se puede no poner en principio).
+#### Los participantes tienen un _fifo_ para escuchar la respuesta del organizador
+El participante se queda esperando en otro _fifo_ que el organizador le conteste si tiene pareja, se tiene que ir o si ya completo todos sus partidos.
 
-Para el _fifo_ de respuesta hay que definir si se crea ni bien se crea antes de que se creen las entidades y se pasa por parametro o se crea adentro del participante (pasando por parametro alguna info para crearlo o no). Y si tanto el participante como el organizador lo conocen o si solo lo conoce el participante y se lo pasa al organizador. Y definir si usamos _fifo_ o _pipe_.
+El mensaje de respuesta debería ser algo así:
+
+{archivoParaSemaforo, irseDelPredio, irseDelTorneo}
+
+El participante tiene que crear un archivo temporal cuando se crea en /tmp y abrir un _fifo_ ahí, cuando le escribe al organizador le pasa el nombre de este archivo.
 
 ### [Cancha](https://github.com/pgotuzzo/beach-voley/wiki/Cancha)
 #### Los participantes que tienen asignada una cancha tienen dos semáforos
