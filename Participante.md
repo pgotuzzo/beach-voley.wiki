@@ -7,19 +7,20 @@ Va a haber un proceso por cada participante que se anote en el torneo.
 
 ## Acciones
  - **Ingresar al predio**: espera en el acceso hasta poder entrar al predio.
- - **Pedir asignación de pareja**: enviá solicitud de pareja a ***Organizador***.
- - **Jugar partido**: va a una cancha a jugar un partido.
- - **Salir del predio**: se retira del predio.
- - **Irse del torneo*: se retira del torneo.
+ - **Pedir asignación de pareja**: enviá solicitud de pareja a ***Organizador***. Se queda esperando la respuesta.
+ - **Jugar partido**: va a una cancha a jugar un partido. Luego vuelve a pedir asignación de pareja.
+ - **Salir del predio**: se retira del predio. Luego vuelve a intentar ingresar al predio.
+ - **Irse del torneo*: se retira del torneo. El proceso se termina.
 
 ## IPCs
 ### Participante
-#### Todos los participantes comparten un semáforo que representa la entrada al campo
-Cuando un participante intenta entrar (esto puede ser con o sin el tiempo de espera) hace un _wait_ sobre este semáforo que se encuentra inicializado con M (capacidad máxima del campo), cuando se va del campo hace un _signal_
+#### Los participantes comparten un semáforo que representa la entrada al campo
+Cuando un participante intenta entrar hace un _wait_ sobre este semáforo que se encuentra inicializado con M (capacidad máxima del campo), cuando se va del campo hace un _signal_. Este semáforo se puede crear en el main que crea todos los procesosy se pasa cuando se crean los participantes.
 
 ### [Organizador](https://github.com/pgotuzzo/beach-voley/wiki/Organizador)
 #### Los participantes tienen un _fifo_ o _pipe_ para pedir un participante como compañero
 Cuando un participante quiere armar grupo le manda un mensaje por un _fifo_ al organizador, informándole cual es su pid.
+El que implemente esto que elija o usa un _pipe_ que se crea en el main y se pasa a los participantes (que lo abren como escritura) y al organizador (que lo abre como lectura) o se pasa un nombre de archivo a los participantes y al organizador y se crea un _fifo_
 
 #### Los participantes tienen un _fifo_ o _pipe_ para escuchar la respuesta del organizador
 El jugador se queda esperando en otro _fifo_ que el organizador le conteste si tiene pareja, se tiene que ir o si ya completo todos sus partidos. Si tiene equipo el mensaje informa una forma de comunicarse con la cancha y cual fue el jugador con que le toco (la info del jugador no es necesaria en realidad, la dejo por ahora por las dudas, se puede no poner en principio).
