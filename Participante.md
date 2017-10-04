@@ -31,13 +31,13 @@ El participante se queda esperando en otro _fifo_ que el organizador le conteste
 
 El mensaje de respuesta debería ser algo así:
 
-{archivoParaSemaforo, irseDelPredio, irseDelTorneo}
+{archivoSemaforoIrACancha, archivoSemaforoEsperarFinPartido, irseDelPredio, irseDelTorneo}
 
 El participante tiene que crear un archivo temporal cuando se crea en /tmp y abrir un _fifo_ ahí, cuando le escribe al organizador le pasa el nombre de este archivo.
 
 ### [Cancha](https://github.com/pgotuzzo/beach-voley/wiki/Cancha)
 #### Los participantes que tienen asignada una cancha tienen dos semáforos
-Hace un _signal_ sobre uno de los semáforos que le dio el organizador que representa un lugar en la cancha. Cuando se encuentran los 4 jugadores en la cancha se empieza a jugar el partido. Se queda esperando sobre le otro semáforo. Cuando termina el partido la cancha hace un _signal_ sobre el semáforo que esperan los jugadores.
+Hace un _signal_ sobre el semáforo de archivo "archivoSemaforoIrACancha" que le dio el organizador que representa un lugar en la cancha. Se queda esperando sobre le semáforo de "archivoSemaforoEsperarFinPartido". Cuando se encuentran los 4 jugadores en la cancha se empieza a jugar el partido. Cuando termina el partido la cancha hace un _signal_ sobre el semáforo que esperan los jugadores.
 
 Si se usa un solo semáforo para notificar la llegada a la cancha y después se quedan esperando sobre el mismo semáforo un participante podría hacerle _signal_ a otro antes de que jueguen el partido. Por eso se usa un semáforo para avisar a la cancha que llegaron y otro para que la cancha avise que terminaron.
 
