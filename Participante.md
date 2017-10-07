@@ -32,6 +32,7 @@ El participante se queda esperando en otro _fifo_ que el organizador le conteste
 El mensaje de respuesta debería ser algo así:
 
 {Columna, Fila, Accion}
+
 Accion es un enum: Jugar, IrseDelPredio, IrseDelTorneo
 Columna y fila, es la posicion de la cancha. El participante en el constructor recibe una matriz con las canchas (un mapa con las posiciones de las canchas) 
 
