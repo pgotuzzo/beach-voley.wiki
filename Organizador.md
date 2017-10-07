@@ -32,7 +32,9 @@ Cuando el organizador tiene algo para avisarles: que les encontró equipo (con l
 
 El mensaje de respuesta debería ser algo así:
 
-{archivoSemaforoIrACancha, archivoSemaforoEsperarFinPartido, irseDelPredio, irseDelTorneo}
+{Columna, Fila, Accion}
+
+Accion es un enum: Jugar, IrseDelPredio, IrseDelTorneo Columna y fila, es la posicion de la cancha. El participante en el constructor recibe una matriz con las canchas (un mapa con las posiciones de las canchas)
 
 El comienzo del torneo lo debería poder manejar el organizador sabiendo cuando ya entraron 10 personas al predio, en la tabla de info que tiene puede saber que personas entraron (las que mandaron mensaje pidiendo equipo) y que personas se fueron (pq el las saco), los que están jugando los que ya están emparejadas etc.
 
