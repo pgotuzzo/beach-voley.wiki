@@ -31,7 +31,9 @@ El participante se queda esperando en otro _fifo_ que el organizador le conteste
 
 El mensaje de respuesta debería ser algo así:
 
-{archivoSemaforoIrACancha, archivoSemaforoEsperarFinPartido, irseDelPredio, irseDelTorneo}
+{Columna, Fila, Accion}
+Accion es un enum: Jugar, IrseDelPredio, IrseDelTorneo
+Columna y fila, es la posicion de la cancha. El participante en el constructor recibe una matriz con las canchas (un mapa con las posiciones de las canchas) 
 
 El participante tiene que crear un archivo temporal cuando se crea en /tmp y abrir un _fifo_ ahí, cuando le escribe al organizador le pasa el nombre de este archivo.
 
